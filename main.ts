@@ -82,8 +82,6 @@ function polygon(points: Point[], fill: string | Paint, opacity = 1) {
     }
   }
 }
-const triangle = (a: Point, b: Point, c: Point, fill: string | Paint) =>
-  polygon([a, b, c], fill);
 function spline(points: Point[], closed: boolean): Point[] {
   const result: Point[] = [];
   const n = points.length;
@@ -116,7 +114,7 @@ function stroke(points: Point[], width: number, fill: string, opacity = 1, taper
   }
   polygon([...left, ...right.reverse()], fill, opacity);
 }
-let seed = 0x914fe7ab;
+let seed = 0x6b39d421;
 function random() {
   seed ^= seed << 13;
   seed ^= seed >>> 17;
@@ -124,223 +122,172 @@ function random() {
   return (seed >>> 0) / 4294967296;
 }
 
-// Afternoon light on a seamless peach backdrop.
-const sky = gradient('f8cab0', 'eaa98d', 0, 1024);
-const warm = color('fff5d6');
-raster([0, 0, size, size], (x, y) => {
-  const glow = smooth(1 - Math.hypot((x - 385) / 790, (y - 368) / 710));
-  return mix(sky(x, y), warm, glow * 0.94);
-}, () => 1);
-for (const [x, y, r, alpha] of [
-  [124, 234, 28, .56], [168, 185, 9, .61], [104, 538, 22, .27],
-  [855, 298, 39, .48], [898, 239, 13, .66], [931, 499, 24, .34],
-  [206, 110, 14, .34], [764, 111, 19, .37],
-]) {
-  circle(x, y, r, 'fff9df', alpha, .7);
+// A hazy garden outside a deep, sunlit window.
+roundedRect(0, 0, 1024, 1024, 0, gradient('c3dccc', '708e84', 0, 880));
+roundedRect(77, -70, 870, 784, 150, gradient('728c79', 'ebd8a8', 0, 700));
+roundedRect(99, -63, 826, 735, 132, gradient('c3e1cc', 'fcf0bb', 38, 580));
+for (let i = 0; i < 72; i++) {
+  const x = 147 + random() * 730, y = 125 + random() * 510;
+  const r = Math.min(15 + random() * 68, x - 104, 920 - x);
+  circle(x, y, r, ['fff9d7', '75a689', 'd1e1a2'][i % 3], .17 + random() * .25, .86);
 }
-ellipse(526, 855, 418, 84, '9d5745', .27, 1);
-ellipse(490, 847, 303, 37, '9c5139', .31, 1);
-ellipse(815, 865, 108, 26, '9c483a', .35, 1);
+roundedRect(661, 0, 16, 634, 3, gradient('e7edd3', 'aabca0', 0, 570), .82);
+roundedRect(99, 286, 825, 13, 3, 'f9f0ce', .64);
+polygon([[112, 679], [912, 679], [1024, 824], [1024, 1024], [0, 1024], [0, 824]],
+  gradient('fcdfab', 'bf8f6e', 668, 1024, .04));
+polygon([[80, 841], [192, 691], [372, 691], [283, 910], [0, 941], [0, 861]],
+  'fff1bf', .28);
+stroke([[0, 949], [340, 947], [681, 950], [1024, 946]], 3, '93664f', .32);
+ellipse(530, 846, 422, 98, '795443', .49, 1);
 
-// Open carton behind the kitten.
-polygon([[230, 664], [299, 608], [648, 608], [752, 662], [694, 731], [278, 720]],
-  gradient('9b5f49', '683830', 605, 728));
-polygon([[230, 664], [173, 627], [268, 581], [333, 620]], gradient('f6cf97', 'd59a63', 580, 670));
-polygon([[647, 616], [708, 581], [804, 619], [752, 665]], gradient('f0c391', 'c68658', 578, 669));
-stroke([[176, 628], [221, 606], [269, 584]], 3, 'ffe7b5', .72);
-stroke([[707, 584], [754, 601], [801, 619]], 3, 'ffe1ae', .6);
+// Woven basket. The front lip is drawn over the kitten's lower body.
+ellipse(511, 664, 386, 115, gradient('dda56e', 'ab6d4e', 550, 755));
+ellipse(511, 663, 368, 99, gradient('775743', 'a17c5d', 560, 730));
+ellipse(510, 690, 344, 94, gradient('c3d3aa', '779b8e', 596, 768));
+stroke([[182, 673], [260, 621], [487, 600], [745, 621], [839, 664]], 4, 'e1e7bd', .77);
 
-// Ears, chest and the broad, slightly tilted silhouette.
-const fur = gradient('ffd790', 'd88540', 290, 715, .12);
-ellipse(499, 625, 194, 104, gradient('efad62', 'b96135', 530, 717));
-shape([[402, 603], [443, 588], [534, 588], [587, 604], [583, 638],
-  [565, 656], [568, 667], [549, 663], [534, 684], [484, 686],
-  [458, 668], [446, 673], [441, 656], [419, 649]],
-  gradient('ffe3aa', 'e9ab66', 602, 700));
-shape([[255, 390], [229, 302], [220, 206], [234, 182], [294, 201],
-  [375, 258], [404, 322]], gradient('ffd894', 'd98243', 178, 400, .05));
-shape([[265, 334], [247, 256], [242, 208], [288, 224], [348, 275], [343, 319]],
-  gradient('f9b3a0', 'd47672', 211, 330));
-shape([[610, 282], [668, 219], [734, 191], [755, 202], [760, 265],
-  [746, 366], [669, 370]], gradient('ffda93', 'cb7844', 192, 378, .04));
-shape([[646, 305], [689, 248], [734, 216], [738, 256], [724, 325], [687, 342]],
-  gradient('ffd1af', 'd27671', 215, 334));
-for (const [x, y, sign] of [[263, 302, 1], [721, 306, -1]]) {
-  for (let i = 0; i < 8; i++) {
-    stroke([[x + sign * i * 5, y + i], [x + sign * (i * 5 + 7), y - 10 - i],
-      [x + sign * (i * 5 + 11), y - 20 - i]], 3.5, 'ffe4ad', .7, .1);
-  }
-}
-const head: Point[] = [[283, 320], [323, 275], [403, 246], [477, 237],
-  [552, 247], [637, 275], [703, 324], [740, 390], [751, 443],
-  [777, 478], [751, 477], [777, 511], [749, 506], [757, 547],
-  [734, 544], [704, 583], [650, 615], [570, 640], [488, 648],
-  [405, 638], [325, 613], [270, 578], [241, 548], [217, 551],
-  [232, 518], [207, 521], [226, 488], [208, 484], [238, 446], [250, 381]];
-const peach = color('ffbd75');
-shape(head, (x, y) => {
-  const light = smooth(1 - Math.hypot((x - 354) / 360, (y - 350) / 275));
-  return mix(fur(x, y), peach, light * .18);
-});
-stroke([[257, 407], [284, 330], [349, 278], [421, 253], [470, 247]],
-  6, 'fff0b5', .6, .12);
-shape([[468, 245], [480, 214], [500, 231], [518, 217], [516, 250]], 'ffce85');
-ellipse(381, 541, 139, 81, 'ffcc91', .66, .69, .12);
-ellipse(616, 543, 130, 80, 'ffc081', .72, .65, -.17);
-
-// Tapered tabby markings follow the forehead and cheek contours.
-const stripes = gradient('b97345', 'cc7944', 243, 537);
-for (const points of [
-  [[383, 263], [404, 257], [430, 280], [455, 334], [431, 317], [408, 283]],
-  [[438, 247], [459, 243], [477, 274], [490, 311], [477, 305], [454, 268]],
-  [[511, 244], [533, 247], [512, 273], [492, 320], [489, 294]],
-  [[571, 257], [597, 265], [568, 283], [537, 326], [538, 308], [553, 274]],
-  [[251, 402], [266, 380], [287, 391], [306, 422], [280, 409]],
-  [[236, 448], [252, 428], [279, 441], [303, 464], [273, 454]],
-  [[230, 496], [253, 475], [283, 485], [307, 504], [267, 497]],
-  [[708, 369], [732, 392], [703, 402], [676, 419], [689, 388]],
-  [[740, 421], [752, 445], [719, 451], [687, 468], [707, 440]],
-  [[753, 472], [763, 492], [726, 496], [696, 508], [719, 484]],
-] as Point[][]) shape(points, stripes, .81);
-for (let i = 0; i < 560; i++) {
+// The back and haunches make a crescent around the oversized, tilted head.
+const silver = gradient('a8aeb6', '666d85', 380, 735, .024);
+shape([[371, 561], [453, 479], [571, 409], [689, 400], [785, 444],
+  [846, 533], [848, 625], [811, 690], [723, 728], [558, 733], [432, 697]],
+  silver);
+ellipse(664, 501, 183, 107, 'd7dad1', .69, 1, -.07);
+stroke([[453, 491], [542, 433], [633, 407], [715, 408], [776, 438]],
+  5, 'f8edcc', .74, .25);
+ellipse(715, 592, 100, 104, '525a73', .27, .72, .18);
+ellipse(710, 574, 94, 88, 'b8bbc4', .51, 1, .18);
+for (let i = 0; i < 220; i++) {
   const a = random() * Math.PI * 2, r = Math.sqrt(random());
-  const x = 494 + 235 * r * Math.cos(a), y = 442 + 175 * r * Math.sin(a);
-  const direction = (x - 494) / 240;
-  const length = 3 + random() * 9;
-  stroke([[x, y], [x + direction * length * .5, y - length * .65],
-    [x + direction * length, y - length]], .8 + random(), i % 4 ? 'fff0b7' : 'ad643a',
-    .13 + random() * .20, .1);
+  const x = 662 + 163 * r * Math.cos(a), y = 545 + 128 * r * Math.sin(a);
+  stroke([[x, y], [x + 5, y + 1], [x + 10, y + 4]], .85,
+    i % 3 ? 'f6ead6' : '50586e', .19, .13);
 }
 
-// The gaze is lifted towards the little heart.
-stroke([[312, 381], [341, 363], [376, 364]], 8, 'ffe4a8', .84, .45);
-stroke([[580, 365], [613, 354], [647, 367]], 8, 'ffdfa4', .84, .4);
-function eye(x: number, y: number, tilt: number) {
-  ellipse(x, y + 5, 91, 100, '965338', .61, .58, tilt);
-  ellipse(x, y, 84, 92, gradient('ffdf9e', 'ffeacc', y - 85, y + 90), 1, 0, tilt);
-  ellipse(x, y - 2, 77, 85, gradient('53332a', '302222', y - 85, y + 80), 1, 0, tilt);
-  ellipse(x + 1, y + 6, 69, 73, gradient('6b3927', 'e4a644', y - 63, y + 67), 1, 0, tilt);
-  ellipse(x + 5, y + 25, 59, 47, 'ffcc62', .69, .8, tilt);
-  for (let i = 0; i < 49; i++) {
-    const a = lerp(.17, Math.PI - .16, i / 48), r = 63 + random() * 4;
-    stroke([[x + Math.cos(a) * r, y + 6 + Math.sin(a) * (r + 4)],
-      [x + Math.cos(a) * (r - 8), y + 6 + Math.sin(a) * (r - 8)]],
-      1.1, i % 3 ? 'ffe28b' : '824727', .36, .17);
+// Two ivory paws are folded below the chin. The tail wraps around them.
+shape([[577, 616], [625, 581], [684, 584], [699, 611], [687, 635],
+  [665, 640], [646, 655], [603, 661]], gradient('fff6e1', 'c9c0c6', 582, 668));
+shape([[764, 579], [806, 589], [818, 632], [789, 685], [727, 714],
+  [649, 720], [592, 700], [586, 679], [607, 666], [671, 671],
+  [731, 650], [756, 620]], gradient('aeb2bf', '727a93', 598, 732));
+stroke([[796, 624], [775, 660], [719, 690], [663, 696]], 5, 'd6d3d4', .55, .18);
+shape([[588, 666], [614, 665], [640, 671], [633, 687], [641, 704], [610, 710],
+  [584, 694]], gradient('f8eee2', 'c3bac3', 665, 713));
+
+// Ears and a soft white blaze. The cheek settles into the cushion.
+const headFur = gradient('b8bec2', '767d94', 357, 690, .10);
+shape([[217, 499], [184, 435], [177, 353], [184, 321], [211, 325],
+  [282, 372], [320, 423]], headFur);
+shape([[212, 440], [196, 386], [194, 345], [228, 360], [268, 401], [260, 428]],
+  gradient('eeb0a9', 'a87789', 337, 438));
+shape([[423, 404], [473, 339], [524, 312], [548, 323], [561, 381],
+  [564, 467], [513, 480]], headFur);
+shape([[478, 402], [504, 355], [531, 335], [540, 369], [543, 436], [519, 449]],
+  gradient('efb5ad', '9f7187', 331, 444));
+for (const [x, y, direction] of [[208, 414, 1], [530, 420, -1]]) {
+  for (let i = 0; i < 7; i++) {
+    stroke([[x + direction * i * 5, y + i], [x + direction * (i * 5 + 3), y - 8],
+      [x + direction * (i * 5 + 1), y - 16 - i]], 2.6, 'fff0d9', .57, .1);
   }
-  ellipse(x - 2, y - 10, 53, 61, gradient('241c22', '412621', y - 72, y + 60), 1, 0, tilt);
-  ellipse(x - 23, y - 36, 23, 18, 'fff9e9', 1, 0, -.54);
-  circle(x + 27, y + 24, 10, 'fff5d7');
-  circle(x + 39, y + 12, 3.8, 'ffe8bb', .9);
 }
-eye(366, 454, -.13);
-eye(620, 446, .13);
-ellipse(315, 550, 49, 27, 'e8907d', .61, .85, .13);
-ellipse(678, 542, 48, 25, 'e68a76', .55, .85, -.15);
-ellipse(498, 582, 108, 55, 'f6c08a', .8, .64);
-ellipse(495, 594, 62, 33, gradient('ffebc3', 'ffe0b0', 568, 627));
-ellipse(453, 551, 76, 49, gradient('fff4d4', 'ffdcab', 515, 600), 1, 0, -.25);
-ellipse(545, 546, 76, 48, gradient('fff0c8', 'ffdaaa', 510, 590), 1, 0, .17);
-shape([[476, 575], [493, 568], [514, 572], [507, 593], [489, 596]],
-  gradient('884640', 'b46460', 567, 599));
-ellipse(498, 589, 11, 4.8, 'e99089', .9);
-stroke([[494, 542], [494, 555], [485, 569], [471, 573], [460, 568]], 4, '8b5140', 1, .35);
-stroke([[494, 555], [500, 567], [515, 570], [528, 562]], 4, '8b5140', 1, .32);
-shape([[467, 528], [481, 518], [506, 517], [520, 524], [519, 532],
-  [504, 543], [494, 548], [482, 543]], gradient('f7aaa0', 'c46c69', 517, 549));
-ellipse(486, 525, 11, 3, 'ffdad0', .81, 0, -.23);
-for (const [x, y, direction] of [[413, 552, -1], [581, 545, 1]]) {
-  for (let i = 0; i < 6; i++) {
-    circle(x + direction * (i % 3) * 10, y + Math.floor(i / 3) * 10 - i % 3 * 3,
-      2.45 - i * .13, 'af7659', .83);
-  }
-  for (let i = 0; i < 3; i++) {
-    const start: Point = [x + direction * 13, y + i * 8];
-    stroke([start, [x + direction * 57, y + i * 11 - 11],
-      [x + direction * 111, y + i * 20 - 27],
-      [x + direction * (156 - i * 7), y + i * 31 - 31]], 2.7, '9b674d', .43, .1);
-    stroke([[start[0], start[1] - 1.3], [x + direction * 57, y + i * 11 - 13],
-      [x + direction * 111, y + i * 20 - 29],
-      [x + direction * (156 - i * 7), y + i * 31 - 33]], 2.1, 'fff4d9', .9, .1);
-  }
+ellipse(377, 648, 221, 60, '506963', .46, 1);
+shape([[224, 458], [270, 416], [336, 393], [412, 394], [485, 419],
+  [543, 463], [572, 519], [579, 559], [595, 582], [576, 584], [584, 611],
+  [563, 611], [540, 650], [486, 679], [413, 690], [328, 685], [247, 661],
+  [199, 629], [188, 600], [171, 600], [186, 577], [173, 568], [192, 545]],
+  headFur);
+stroke([[192, 523], [220, 467], [271, 421], [342, 399], [403, 398]],
+  5, 'f5eacb', .75, .18);
+shape([[373, 421], [397, 451], [415, 502], [449, 531], [501, 546],
+  [545, 571], [552, 608], [524, 646], [473, 670], [413, 683], [336, 676],
+  [264, 652], [216, 623], [212, 594], [247, 565], [305, 546],
+  [345, 511], [360, 457]], gradient('fff8e8', 'e3d5d3', 421, 697));
+ellipse(281, 596, 66, 36, 'ebadaa', .57, .96, .14);
+ellipse(500, 586, 62, 35, 'e7a3a5', .54, .96, -.15);
+ellipse(397, 635, 108, 40, 'fff8eb', .65, .77, -.04);
+for (let i = 0; i < 250; i++) {
+  const a = random() * Math.PI * 2, r = Math.sqrt(random());
+  const x = 381 + 174 * r * Math.cos(a), y = 534 + 122 * r * Math.sin(a);
+  const dx = (x - 381) / 37, dy = 4 + random() * 4;
+  stroke([[x, y], [x + dx * .4, y + dy * .48], [x + dx, y + dy]], .9,
+    i % 4 ? 'fff9ec' : '655f76', .15, .15);
 }
 
-// Front panels, fold highlights, and two small signs of a well-loved box.
-polygon([[231, 665], [642, 681], [625, 853], [265, 831]],
-  gradient('edbd83', 'c88755', 665, 864));
-polygon([[642, 681], [751, 662], [716, 809], [625, 853]],
-  gradient('c68a5b', 'a36848', 660, 854, .03));
-triangle([232, 666], [643, 681], [261, 697], 'e6aa71');
-stroke([[240, 671], [398, 680], [530, 684], [639, 688]], 5, 'ffd49d', .84, .45);
-stroke([[643, 687], [693, 678], [746, 667]], 3.5, 'ecb37c', .75);
-stroke([[640, 692], [634, 762], [627, 848]], 3, 'f4ba83', .54);
-stroke([[271, 826], [431, 835], [619, 847]], 2, '9d6348', .4);
-polygon([[269, 675], [317, 678], [328, 739], [319, 735], [312, 741], [303, 735],
-  [297, 739], [280, 738]], 'f5d498', .76);
-for (let i = 0; i < 180; i++) {
-  const x = lerp(269, 618, random()), y = lerp(705, 823, random());
-  const length = 1 + random() * 6;
-  stroke([[x, y], [x + length * .5, y + .1], [x + length, y + .4]],
-    .65, i % 2 ? 'fff1c1' : '9f6649', .18, .4);
-}
-roundedRect(532, 766, 64, 39, 8, 'a36548', .27);
-roundedRect(535, 766, 61, 36, 7, 'edc38e');
-shape([[553, 782], [548, 774], [541, 777], [542, 785], [553, 794],
-  [564, 782], [563, 775], [557, 775]], 'bc745b', .85);
-stroke([[571, 778], [580, 778], [589, 778]], 1.5, 'ba885f', .8);
-stroke([[571, 784], [579, 784], [585, 784]], 1.5, 'ba885f', .8);
-
-// One paw hangs over the rim, with soft toe creases.
-ellipse(384, 693, 90, 49, '9b583d', .42, .72, .14);
-shape([[300, 651], [318, 624], [357, 620], [389, 634], [419, 645],
-  [445, 665], [453, 691], [438, 714], [416, 715], [401, 724],
-  [380, 720], [363, 723], [345, 715], [324, 708], [308, 687]],
-  gradient('ffd18b', 'ce7d45', 618, 737, .025));
-ellipse(383, 677, 65, 38, 'ffe7a9', .88, .8, .28);
-ellipse(422, 686, 25, 23, 'ffdc9e', .83, .64, .4);
+// Closed lids, a rose nose, and the small smile pressed into the cheek.
+const face = '484253';
 for (const points of [
-  [[351, 715], [350, 702], [359, 690]],
-  [[381, 718], [381, 706], [390, 695]],
-  [[414, 713], [416, 703], [421, 697]],
-] as Point[][]) stroke(points, 3.5, 'a96343', .72, .16);
-stroke([[313, 658], [331, 639], [352, 636]], 4, 'fff0b9', .75, .2);
-for (const [x, y, width] of [[316, 647, 32], [309, 662, 35]]) {
-  shape([[x, y], [x + 11, y - 3], [x + width, y + 7], [x + 15, y + 5], [x + 1, y + 5]],
-    'b97042', .45);
+  [[241, 527], [260, 548], [284, 558], [307, 556], [328, 544]],
+  [[440, 539], [461, 551], [484, 549], [504, 539], [519, 519]],
+] as Point[][]) {
+  stroke(points, 7, face, .97, .35);
+  circle(points[0][0], points[0][1], 3.2, face);
 }
-
-// A loose strand curls back towards the hiding place.
-const loose: Point[] = [[818, 851], [765, 865], [724, 889], [737, 912],
-  [772, 904], [759, 881], [706, 883], [662, 907], [621, 906]];
-stroke(loose.map(([x, y]) => [x + 1, y + 3]), 5, '9b5149', .27, .45);
-stroke(loose, 4.4, 'ba5155', 1, .46);
-const yarnX = 819, yarnY = 806, yarnR = 63;
-circle(yarnX, yarnY, yarnR, gradient('ee988b', '9d3b4b', 736, 871));
-// Wrap curved bundles around the sphere and shade each little strand.
-for (const [angle, from, to] of [[-.57, -.92, 1], [.84, -.9, -.04], [-.71, .43, .89]]) {
-  const co = Math.cos(angle), si = Math.sin(angle);
-  for (let v = from; v <= to; v += .066) {
-    const reach = Math.sqrt(1 - v * v) * .972;
-    const points: Point[] = [];
-    for (let i = 0; i <= 8; i++) {
-      const u = reach * lerp(-1, 1, i / 8);
-      const bend = v - .2 * (reach * reach - u * u);
-      const length = Math.max(1, Math.hypot(u, bend) / .978);
-      points.push([yarnX + yarnR * (u * co - bend * si) / length,
-        yarnY + yarnR * (u * si + bend * co) / length]);
-    }
-    stroke(points, 5.1, 'ac4251', .98, .83);
-    stroke(points.map(([x, y]) => [x - .6, y - .9]), 2.8,
-      v < .28 ? 'e78880' : 'ce6366', .97, .77);
-    stroke(points.slice(2, 6).map(([x, y]) => [x - .9, y - 1.1]), .9, 'ffb39b', .54, .35);
+stroke([[251, 542], [241, 543], [234, 538]], 3.2, face, .82, .18);
+stroke([[508, 535], [518, 534], [524, 528]], 3.2, face, .82, .18);
+shape([[368, 582], [381, 576], [404, 575], [416, 580], [412, 590],
+  [393, 602], [376, 594]], gradient('eaa4aa', 'a26078', 574, 603));
+ellipse(387, 581, 10, 2.5, 'ffded5', .88, 0, -.14);
+stroke([[393, 598], [394, 611], [383, 620], [369, 621], [357, 614]], 4, face, .87, .33);
+stroke([[394, 611], [405, 619], [420, 618], [430, 610]], 4, face, .87, .28);
+for (const [x, y, direction] of [[318, 592, -1], [456, 586, 1]]) {
+  for (let i = 0; i < 3; i++) {
+    circle(x + direction * i * 9, y + (i % 2) * 8, 2.1, '987988', .76);
+    const whisker: Point[] = [[x + direction * 10, y + i * 10],
+      [x + direction * 58, y - 7 + i * 15], [x + direction * (130 - i * 11), y - 18 + i * 25]];
+    stroke(whisker.map(([px, py]) => [px, py + 1.6]), 2.1, '5a5874', .29, .09);
+    stroke(whisker, 2, 'fff5e0', .94, .11);
   }
 }
-ellipse(796, 776, 41, 29, 'ffb19b', .32, .97, -.56);
+shape([[468, 665], [491, 642], [532, 631], [566, 641], [577, 657],
+  [568, 677], [546, 687], [503, 690], [472, 680]],
+  gradient('fff8e8', 'd1c5ca', 632, 688));
+stroke([[557, 669], [557, 678], [551, 684]], 2.4, 'a395a5', .68, .3);
+stroke([[569, 661], [569, 670], [565, 675]], 2.1, 'a395a5', .64, .3);
 
-// The heart is the only floating accent above the face.
-ellipse(530, 147, 66, 59, 'fff0d7', .66, 1);
-shape([[528, 137], [508, 127], [495, 141], [500, 157], [533, 181],
-  [558, 146], [553, 130], [540, 126]], gradient('f7aa9c', 'd96d72', 127, 181));
-stroke([[503, 143], [507, 136], [516, 137]], 3.6, 'ffe1c6', .9, .32);
+// Interlaced willow strands follow the bowl's taper and curved front.
+shape([[129, 654], [195, 683], [321, 716], [510, 725], [702, 716], [828, 684],
+  [894, 654], [874, 736], [830, 807], [751, 855], [617, 879], [416, 879],
+  [274, 852], [196, 808], [152, 738]], gradient('e1ad78', '986042', 673, 887, .045));
+function weavePoint(u: number, v: number): Point {
+  return [511 + lerp(371, 266, v) * u,
+    lerp(719, 878, v) - lerp(62, 40, v) * Math.abs(u) ** 2.6];
+}
+for (let row = 0; row < 11; row++) {
+  const v = (row + .32) / 11;
+  const course = Array.from({length: 13}, (_, i) => weavePoint(i / 6 - 1, v));
+  stroke(course, 12, '906047', .75);
+  stroke(course.map(([x, y]) => [x, y - 3]), 4, 'f6cf95', .70);
+  for (let column = -17; column < 17; column++) {
+    const u = (column + .27 + row % 2 * .5) / 17.5;
+    const strand = [weavePoint(u - .018, v - .020), weavePoint(u, v),
+      weavePoint(u + .018, v + .023)];
+    stroke(strand, 7, 'b37e53');
+    stroke(strand.map(([x, y]) => [x - 1, y - 2]), 2.4, 'f8d39b', .75);
+  }
+}
+const rim = Array.from({length: 17}, (_, i) => weavePoint(i / 8 - 1, 0));
+stroke(rim, 25, 'a87451');
+stroke(rim.map(([x, y]) => [x, y - 5]), 13, 'efc58f');
+for (let i = 0; i < 61; i++) {
+  const [x, y] = weavePoint(i / 30 - 1, 0);
+  stroke([[x - 7, y - 10], [x, y - 2], [x + 6, y + 9]], 4.5, 'bd875b', .74);
+  stroke([[x - 9, y - 10], [x - 2, y - 3], [x + 4, y + 8]], 2, 'ffe0a9', .82);
+}
+
+// A small butterfly has found the same patch of afternoon sun.
+ellipse(711, 348, 66, 55, 'fff2bf', .51, 1);
+shape([[717, 354], [687, 358], [665, 342], [677, 328], [704, 339]],
+  gradient('ffd78b', 'e99769', 323, 364));
+shape([[714, 350], [684, 337], [667, 309], [675, 283], [696, 290],
+  [717, 319], [724, 342]], gradient('fff0af', 'd98a63', 285, 356));
+shape([[719, 350], [725, 330], [750, 310], [767, 313], [761, 336],
+  [741, 352]], gradient('ffefaa', 'd88a61', 308, 358));
+shape([[721, 353], [743, 342], [755, 349], [744, 366], [728, 367]],
+  gradient('f8bd80', 'ce805c', 345, 367));
+stroke([[678, 293], [684, 318], [706, 339]], 3.1, 'fff5c7', .87, .23);
+stroke([[760, 317], [744, 322], [729, 340]], 2.7, 'fff5c7', .85, .16);
+stroke([[713, 337], [720, 351], [724, 366]], 4.4, '8b654e', .97, .56);
+stroke([[713, 339], [705, 329], [703, 322]], 1.6, '8b654e', .86, .36);
+stroke([[713, 337], [715, 326], [720, 321]], 1.6, '8b654e', .86, .36);
 
 function crc32(data: Buffer) {
   let crc = 0xffffffff;

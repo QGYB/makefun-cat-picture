@@ -4,7 +4,7 @@
 [![Live rank](https://make.fun/badge/u-mfnakmal-cutest-cat-picture-showdown-f9f5e429/QGYB/makefun-cat-picture/rank.svg)](https://make.fun/c/u-mfnakmal-cutest-cat-picture-showdown-f9f5e429)
 [![Live reward](https://make.fun/badge/u-mfnakmal-cutest-cat-picture-showdown-f9f5e429/QGYB/makefun-cat-picture/reward.svg)](https://make.fun/c/u-mfnakmal-cutest-cat-picture-showdown-f9f5e429)
 
-A small TypeScript program draws a storybook illustration of an orange tabby kitten peeking out of a cardboard box beside a ball of red yarn.
+A small TypeScript program draws a storybook illustration of a silver-and-white kitten asleep in a woven basket on a sunny windowsill, with a small golden butterfly hovering above its curled tail.
 
 ## Run
 
@@ -18,4 +18,4 @@ The program writes a 1024 × 1024 PNG to `/output/entry.png`.
 
 ## How the picture is made
 
-The renderer builds the scene from layered ellipses, curved polygons, and warm gradients. A fixed seed controls details in the fur and cardboard. It renders at twice the final resolution for smooth edges, then downsamples and encodes the RGB pixels as a PNG using Node's built-in zlib.
+The renderer builds the scene from layered ellipses, curved polygons, and soft gradients. A fixed seed controls garden light and fine fur strokes, and layered willow strands give the basket its woven texture. It renders at twice the final resolution for smooth edges, then downsamples and encodes the RGB pixels as a PNG using Node's built-in zlib.
